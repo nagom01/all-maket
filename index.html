@@ -1683,7 +1683,7 @@ CSS
     }
 
 // ==========================================
-// [수정] 1. 게시판 전체 목록 팝업 열기 (상세창 바로 열림 & 닫힘 오류 완벽 해결)
+// [완전 해결] 게시판 전체 목록 팝업 열기 & 상세창 연동
 // ==========================================
 function openBoardListModal(categoryKeyword) {
   const modal = document.getElementById('boardListModal');
@@ -1691,25 +1691,49 @@ function openBoardListModal(categoryKeyword) {
   const ulEl = document.getElementById('boardListFullUl');
   if (!modal || !ulEl) return;
 
+  // 1. 전달받은 단어에서 공백/특수문자 제거 후 핵심 카테고리 판별
+  const rawKey = String(categoryKeyword || '').replace(/[\s·\-\/]/g, '');
+  
+  let targetType = '전체';
   let displayTitle = '전체 게시글 목록';
-  if (categoryKeyword.includes('소식')) displayTitle = '📢 마켓 소식란 전체보기';
-  else if (categoryKeyword.includes('이벤트')) displayTitle = '🎁 이벤트 코너 전체보기';
-  else if (categoryKeyword.includes('지식')) displayTitle = '💡 살림 지식정보방 전체보기';
-  else if (categoryKeyword.includes('배송')) displayTitle = '🚚 배송·설치 현황 전체보기';
+
+  if (rawKey.includes('소식')) {
+    targetType = '소식';
+    displayTitle = '📢 마켓 소식란 전체보기';
+  } else if (rawKey.includes('이벤트')) {
+    targetType = '이벤트';
+    displayTitle = '🎁 이벤트 코너 전체보기';
+  } else if (rawKey.includes('지식') || rawKey.includes('살림')) {
+    targetType = '지식';
+    displayTitle = '💡 살림 지식정보방 전체보기';
+  } else if (rawKey.includes('배송') || rawKey.includes('송장') || rawKey.includes('설치')) {
+    targetType = '배송';
+    displayTitle = '🚚 송장·배송·설치현황 전체보기';
+  }
+
   if (titleEl) titleEl.innerText = displayTitle;
 
-  // 해당 카테고리 글 필터링
-  const filtered = (allPosts || []).filter(function(p) {
-    if (!categoryKeyword || categoryKeyword === '전체') return true;
-    const cat = p.category || '';
-    return cat.includes(categoryKeyword);
+  // 2. 게시글 원본 데이터 찾기 (전역 변수 완벽 대응)
+  const rawList = (typeof allPosts !== 'undefined' && Array.isArray(allPosts)) ? allPosts :
+                  (window.allPosts && Array.isArray(window.allPosts)) ? window.allPosts :
+                  (typeof boardPosts !== 'undefined' && Array.isArray(boardPosts)) ? boardPosts :
+                  (window.boardPosts && Array.isArray(window.boardPosts)) ? window.boardPosts :
+                  (typeof posts !== 'undefined' && Array.isArray(posts)) ? posts : [];
+
+  // 3. 카테고리 필터링 (양방향 유연 검색)
+  const filtered = rawList.filter(function(p) {
+    if (targetType === '전체') return true;
+    const cat = String(p.category || p.cat || '').replace(/[\s·\-\/]/g, '');
+    return cat.includes(targetType) || targetType.includes(cat);
   });
 
   ulEl.innerHTML = '';
 
+  // 4. 목록이 없을 때
   if (filtered.length === 0) {
     ulEl.innerHTML = '<li style="text-align:center; padding:35px 10px; color:#94a3b8; font-size:14px;">등록된 게시글이 없습니다.</li>';
   } else {
+    // 5. 목록 렌더링
     filtered.forEach(function(p) {
       const li = document.createElement('li');
       li.className = 'hub-list-item';
@@ -1724,7 +1748,7 @@ function openBoardListModal(categoryKeyword) {
       li.onmouseover = function() { li.style.background = '#f8fafc'; };
       li.onmouseout = function() { li.style.background = '#ffffff'; };
 
-      // 카테고리별 뱃지 색상
+      // 카테고리 뱃지 색상
       let badgeColor = '#64748b';
       let catName = p.category || '소식';
       if (catName.includes('소식')) badgeColor = '#3b82f6';
@@ -1744,16 +1768,14 @@ function openBoardListModal(categoryKeyword) {
         '</div>' +
         '<span style="font-size:13px; color:#cbd5e1; font-weight:bold;">&gt;</span>';
 
-      // ★ [핵심 해결] 뒤로가기 간섭 없이 상세 모달 띄우기
+      // ★ [핵심] 목록 클릭 시 상세창이 닫힘 없이 위로 바로 뜨도록 처리
       li.onclick = function() {
         const detailModal = document.getElementById('boardDetailModal');
         if (detailModal) {
-          detailModal.style.zIndex = '10020'; // 목록창(9995)보다 확실하게 위에 표시
+          detailModal.style.zIndex = '10025'; // 목록창보다 위에 위치
         }
-        
-        // closeAppModal을 호출하지 않고 곧바로 상세창을 엽니다.
         if (typeof openBoardDetail === 'function') {
-          openBoardDetail(p.id || p);
+          openBoardDetail(p.id !== undefined ? p.id : p);
         }
       };
 
@@ -1761,9 +1783,13 @@ function openBoardListModal(categoryKeyword) {
     });
   }
 
-  openAppModal('boardListModal');
+  // 전체 목록 모달 띄우기
+  if (typeof openAppModal === 'function') {
+    openAppModal('boardListModal');
+  } else {
+    modal.classList.add('active');
+  }
 }
-
 // ==========================================
 // [교체] 2. SNS 공유 기능들 (카카오스토리 오류 해결 + 스레드 추가)
 // ==========================================
