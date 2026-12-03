@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>올인원 인포마켓 | 직영특가·렌탈·중고안심몰</title>
+  <title>올인원 인포마켓 | 직영특가·렌탈·지식정보</title>
   
   <!-- 황금 매듭 파비콘 -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000' rx='20'/%3E%3Cpath d='M50 15 C35 15 20 28 20 44 C20 54 26 62 34 67 C28 58 29 46 36 38 C43 30 55 29 64 35 C59 23 50 15 50 15 Z' fill='%23f59e0b'/%3E%3Cpath d='M85 50 C85 35 72 20 56 20 C46 20 38 26 33 34 C42 28 54 29 62 36 C70 43 71 55 65 64 C77 59 85 50 85 50 Z' fill='%23f59e0b'/%3E%3Cpath d='M50 85 C65 85 80 72 80 56 C80 46 74 38 66 33 C72 42 71 54 64 62 C57 70 45 71 36 65 C41 77 50 85 50 85 Z' fill='%23f59e0b'/%3E%3Cpath d='M15 50 C15 65 28 80 44 80 C54 80 62 74 67 66 C58 72 46 71 38 64 C30 57 29 45 35 36 C23 41 15 50 15 50 Z' fill='%23f59e0b'/%3E%3C/svg%3E">
@@ -94,7 +94,6 @@
       color: #2563eb;
     }
 
-    /* 우측 빠른메뉴 */
     .header-actions {
       display: flex;
       align-items: center;
@@ -157,7 +156,7 @@
       box-shadow: 0 4px 10px rgba(37,99,235,0.22);
     }
 
-    /* 메인 그리드 레이아웃 */
+    /* 컨테이너 */
     .container {
       max-width: 1240px;
       margin: 20px auto 0;
@@ -187,6 +186,8 @@
       padding: 5px 12px;
       border-radius: 12px;
     }
+
+    /* 그리드 및 상품 카드 */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -327,14 +328,13 @@
       justify-content: center;
     }
 
-    /* 4. 하단 4개 방 정렬 불균형 완벽 해결 (CSS Grid 정밀 세팅) */
+    /* 하단 4개 방 그리드 */
     .hub-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
       margin-top: 36px;
       width: 100%;
-      box-sizing: border-box;
     }
     .hub-card {
       background: #fff;
@@ -344,7 +344,7 @@
       display: flex;
       flex-direction: column;
       height: 240px;
-      min-width: 0; /* 내부 텍스트로 인한 그리드 폭 밀림 방지 */
+      min-width: 0;
       overflow: hidden;
     }
     .hub-card-title {
@@ -372,7 +372,7 @@
     .hub-item-txt { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 6px; }
     .hub-item-date { font-size: 11px; color: #94a3b8; flex-shrink: 0; }
 
-    /* 3. 슬라이더: 손가락 제스처 & 마우스 드래그 지원 */
+    /* 슬라이더 */
     .slider-container {
       position: relative;
       width: 100%;
@@ -384,7 +384,6 @@
       cursor: grab;
       user-select: none;
     }
-    .slider-container:active { cursor: grabbing; }
     .slider-track { display: flex; height: 100%; transition: transform 0.28s ease-out; }
     .slider-slide { min-width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #000; }
     .slider-slide img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
@@ -401,7 +400,34 @@
     .slider-prev { left: 8px; }
     .slider-next { right: 8px; }
 
-    /* 5. 모바일 팝업 및 대화창 여백 완벽 교정 */
+    /* 2. SNS 공유 버튼 바 */
+    .sns-share-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 6px;
+      padding: 10px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .sns-share-label { font-size: 12px; font-weight: 700; color: #475569; margin-right: 4px; }
+    .btn-sns {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sns-kakao { background: #fee500; color: #3c1e1e; }
+    .sns-band { background: #06c755; color: #fff; }
+    .sns-blog { background: #03c75a; color: #fff; }
+    .sns-copy { background: #475569; color: #fff; }
+
+    /* 모달 공통 */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -425,7 +451,6 @@
       flex-direction: column;
       overflow: hidden;
       box-shadow: var(--shadow-lg);
-      box-sizing: border-box;
     }
     .modal-header {
       padding: 12px 16px;
@@ -439,7 +464,7 @@
     .modal-close { font-size: 20px; color: #64748b; background: none; padding: 4px; }
     .modal-body { padding: 14px; overflow-y: auto; flex: 1; }
 
-    /* 2. 관리자/고객 모드 전환 토글 & 실시간 대화창 */
+    /* 모드 전환 토글 바 */
     .chat-role-bar {
       display: flex;
       align-items: center;
@@ -453,7 +478,7 @@
     .btn-role-toggle {
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 6px;
       font-weight: 700;
       font-size: 11px;
@@ -501,7 +526,6 @@
     .chat-sender-name { font-size: 10.5px; font-weight: 700; color: #64748b; margin-bottom: 2px; }
     .chat-time { font-size: 9.5px; opacity: 0.7; margin-top: 3px; text-align: right; }
 
-    /* 6. 다단 텍스트 입력창 (높이 확장) */
     .multi-line-input {
       width: 100%;
       height: 52px;
@@ -523,26 +547,28 @@
     .rental-spec-table .td-lbl { color: #6b21a8; font-weight: 700; width: 35%; }
     .rental-spec-table .td-val { color: #1e1b4b; font-weight: 800; }
 
-    /* 1. 하단 회사 정보 푸터 */
+    /* 1. 하단 회사 정보 (다크 테마 + 화이트 글씨) */
     .footer {
-      background: #ffffff;
-      border-top: 1px solid var(--border);
+      background: #0f172a;
+      color: #cbd5e1;
+      border-top: 1px solid #1e293b;
       margin-top: 50px;
-      padding: 30px 20px 80px;
+      padding: 34px 20px 85px;
       font-size: 12px;
-      color: #64748b;
-      line-height: 1.7;
+      line-height: 1.8;
     }
     .footer-inner { max-width: 1240px; margin: 0 auto; }
-    .footer-title { font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-    .footer-links { display: flex; gap: 14px; margin-bottom: 12px; font-weight: 600; color: #334155; }
+    .footer-title { font-size: 15px; font-weight: 800; color: #f8fafc; margin-bottom: 10px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; font-weight: 700; color: #f1f5f9; }
+    .footer-links a:hover { color: #60a5fa; text-decoration: underline; }
+    .footer p { color: #94a3b8; font-size: 11.5px; }
 
     .toast-msg {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: rgba(15,23,42,0.9); color: #fff; padding: 9px 18px; border-radius: 25px; font-size: 12.5px; z-index: 2000; display: none;
     }
 
-    /* 8. 모바일 화면: 세로 높이 키우고 글자 찌그러짐 원천 방지 */
+    /* 7. 모바일 버튼 확대 (터치하기 좋은 46px 높이 & 13.5px 폰트) */
     @media (max-width: 860px) {
       .header-top { padding: 10px 14px; }
       .search-wrapper-pc { display: none; }
@@ -553,16 +579,15 @@
       .hub-card { height: auto; min-height: 200px; }
       .slider-container { height: 240px; }
 
-      /* 8. 모바일 버튼 세로 정렬 및 터치하기 좋은 넉넉한 높이(42px) */
       .card-actions {
         flex-direction: column;
         gap: 6px;
       }
       .btn-buy-chat, .btn-detail {
         width: 100%;
-        height: 42px;
-        font-size: 13px;
-        font-weight: 700;
+        height: 46px;
+        font-size: 13.5px;
+        font-weight: 800;
         border-radius: 8px;
       }
     }
@@ -584,7 +609,7 @@
         </div>
         <div class="logo-text">
           <h1>올인원 인포마켓</h1>
-          <span>직영특가 & 렌탈 & 중고안심몰</span>
+          <span>직영특가 & 렌탈 & 살림인포</span>
         </div>
       </a>
 
@@ -621,7 +646,7 @@
   <!-- 메인 뷰 -->
   <main class="container" id="mainContent"></main>
 
-  <!-- 4. 하단 4개 방 (가로 비율 균등 정렬) -->
+  <!-- 하단 4대 소통방 -->
   <section class="container">
     <div class="hub-grid">
       <div class="hub-card">
@@ -634,15 +659,15 @@
 
       <div class="hub-card">
         <div class="hub-card-title">
-          <span>🎉 이벤트 안내</span>
-          <span style="font-size:11.5px; color:#ea580c; cursor:pointer;" onclick="showToast('이벤트 글을 클릭하여 댓글을 남겨보세요!')">보기</span>
+          <span>🎉 이벤트 소식</span>
+          <span style="font-size:11.5px; color:#ea580c; cursor:pointer;" onclick="showToast('이벤트 글을 클릭하여 댓글을 남겨보세요!')">소식보기</span>
         </div>
         <ul class="hub-item-list" id="hub-event-list"></ul>
       </div>
 
       <div class="hub-card">
         <div class="hub-card-title">
-          <span>💡 살림 지식정보방</span>
+          <span>💡 지식정보방</span>
           <span style="font-size:11.5px; color:#059669; cursor:pointer;" onclick="showToast('생활 꿀팁을 클릭해보세요!')">팁모음</span>
         </div>
         <ul class="hub-item-list" id="hub-info-list"></ul>
@@ -655,27 +680,41 @@
         </div>
         <ul class="hub-item-list" id="hub-delivery-list"></ul>
       </div>
-        </div>
+    </div>
   </section>
 
-  <!-- 1. 하단 회사 정보 (푸터) -->
+  <!-- 1. 다크 하단 푸터 & 표준 약관 링크 -->
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-title">올인원 인포마켓 사업자 정보</div>
+      
+      <!-- 5. 표준 약관 및 정책 링크 -->
       <div class="footer-links">
-        <a href="javascript:void(0)" onclick="alert('이용약관 준비중')">이용약관</a>
+        <a href="javascript:void(0)" onclick="openLegalModal('terms')">이용약관</a>
         <span>|</span>
-        <a href="javascript:void(0)" onclick="alert('개인정보처리방침 준비중')">개인정보처리방침</a>
+        <a href="javascript:void(0)" onclick="openLegalModal('privacy')">개인정보처리방침</a>
+        <span>|</span>
+        <a href="javascript:void(0)" onclick="openLegalModal('disclaimer')">면책조항</a>
         <span>|</span>
         <a href="javascript:void(0)" onclick="openTopDirectQna()">고객센터 / 1:1문의</a>
       </div>
+
       <p>상호명: 올인원 인포마켓 | 대표자: 관리자 | 사업자등록번호: 000-00-00000 | 통신판매업신고: 제2025-서울-0000호</p>
-      <p>소재지: 서울특별시 금천구 가산디지털로 | 고객만족센터: 010-0000-0000 (평일 09:00 ~ 18:00, 주말/공휴일 톡 문의 가능)</p>
-      <p style="margin-top:6px; color:#94a3b8;">본 사이트는 직영 공동구매 및 중고 안심 직거래, 공식 렌탈 접수를 대행하는 안전거래 플랫폼입니다.</p>
+      <p>소재지: 서울특별시 금천구 가산디지털로 | 고객만족센터: 010-0000-0000 (평일 09:00 ~ 18:00, 주말/공휴일 톡 상담 환영)</p>
+      <p style="margin-top:6px; color:#64748b;">본 사이트는 직영 공동구매 및 안심 직거래, 공식 렌탈 접수를 연결하는 인포커머스 플랫폼입니다.</p>
+
+      <!-- 2. 푸터 전체 마켓 SNS 공유 -->
+      <div class="sns-share-row" style="background:#1e293b; border-color:#334155; margin-top:14px;">
+        <span class="sns-share-label" style="color:#94a3b8;">마켓 공유:</span>
+        <button class="btn-sns sns-kakao" onclick="shareKakao()">카카오톡</button>
+        <button class="btn-sns sns-band" onclick="shareBand()">밴드</button>
+        <button class="btn-sns sns-blog" onclick="shareNaverBlog()">블로그</button>
+        <button class="btn-sns sns-copy" onclick="copyMarketLink()">링크복사</button>
+      </div>
     </div>
   </footer>
 
-  <!-- 3. 멀티 슬라이더 모달 (터치 스와이프 / 마우스 드래그) -->
+  <!-- 상품 상세 & 멀티 슬라이더 모달 -->
   <div class="modal-overlay" id="productDetailModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -699,27 +738,35 @@
             <span style="font-size:19px; font-weight:900; color:#dc2626;" id="pmodal-price"></span>
           </div>
 
-          <div style="display:flex; gap:6px;">
-            <button class="btn-buy-chat" style="height:42px; font-size:13.5px;" onclick="openCarrotChatFromDetail()">🥕 1:1 인포톡 바로구매 / 가격제안</button>
-            <button class="btn-detail" style="height:42px; font-size:13px; flex:0.6;" onclick="shareCurrentProduct()">공유</button>
+          <!-- 2. 상품 SNS 공유 버튼 -->
+          <div class="sns-share-row">
+            <span class="sns-share-label">상품공유:</span>
+            <button class="btn-sns sns-kakao" onclick="shareKakao()">카카오톡</button>
+            <button class="btn-sns sns-band" onclick="shareBand()">밴드</button>
+            <button class="btn-sns sns-blog" onclick="shareNaverBlog()">블로그</button>
+            <button class="btn-sns sns-copy" onclick="copyMarketLink()">복사</button>
+          </div>
+
+          <!-- 6. 상세에서 바로구매 당근톡으로 즉시 자연스럽게 전환 -->
+          <div style="display:flex; gap:6px; margin-top:10px;">
+            <button class="btn-buy-chat" style="height:44px; font-size:13.5px;" onclick="openCarrotChatFromDetail()">🥕 1:1 당근톡 바로구매 / 가격제안</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 2. 실시간 당근톡 모달 (관리자 직접 답변 모드 탑재) -->
+  <!-- 당근톡 실시간 대화창 (고객/관리자 모드) -->
   <div class="modal-overlay" id="carrotChatModal">
     <div class="modal-card">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:6px;">
-          <span style="background:var(--carrot); color:#fff; font-size:10px; font-weight:800; padding:2px 5px; border-radius:4px;">인포톡</span>
+          <span style="background:var(--carrot); color:#fff; font-size:10px; font-weight:800; padding:2px 5px; border-radius:4px;">당근톡</span>
           <span class="modal-title" id="chatProdTitle">직영 1:1 실시간 대화창</span>
         </div>
         <button class="modal-close" onclick="closeAppModal('carrotChatModal')">✕</button>
       </div>
       <div class="modal-body">
-        <!-- 2. 모드 전환 스위치 (웹상에서 관리자 답변 직접 가능) -->
         <div class="chat-role-bar">
           <span id="chatRoleText">현재 모드: <b>👤 구매자(고객) 문의</b></span>
           <button class="btn-role-toggle" id="btnRoleToggle" onclick="toggleChatRole()">👑 관리자 답변모드로 전환</button>
@@ -737,7 +784,6 @@
           <input type="text" id="chatUserPhone" placeholder="휴대폰 번호 (답변 알림용)" style="height:34px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; padding:0 8px;">
         </div>
 
-        <!-- 6. 다단 메시지 입력창 -->
         <div style="display:flex; gap:6px; align-items:stretch;">
           <textarea id="chatMessageInput" class="multi-line-input" placeholder="문의 또는 가격 제안, 배송지를 입력하세요... (줄바꿈 가능)" onkeydown="if(event.keyCode===13 && !event.shiftKey){event.preventDefault(); sendChatMessage();}"></textarea>
           <button class="chat-send-btn" style="width:70px; background:var(--carrot); color:#fff; font-weight:700; border-radius:8px;" onclick="sendChatMessage()">전송</button>
@@ -746,7 +792,7 @@
     </div>
   </div>
 
-  <!-- 렌탈 모달 -->
+  <!-- 3. 렌탈 올인원 모달 (스펙 + 고객/관리자 톡 + 해피콜) -->
   <div class="modal-overlay" id="rentalModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -757,18 +803,24 @@
         <h3 id="rentalProdName" style="font-size:15px; font-weight:800; margin-bottom:8px;"></h3>
         <table class="rental-spec-table" id="rentalSpecTable"></table>
 
+        <!-- 3. 렌탈 전용 관리자/고객 모드 토글 바 탑재 -->
         <div style="margin: 12px 0;">
-          <div style="font-size:13px; font-weight:700; color:#475569; margin-bottom:6px;">💬 렌탈 담당자 1:1 빠른 문의</div>
+          <div class="chat-role-bar">
+            <span id="rentalRoleText">현재 모드: <b>👤 렌탈 고객 문의</b></span>
+            <button class="btn-role-toggle" id="btnRentalRoleToggle" onclick="toggleRentalRole()">👑 관리자 답변모드로 전환</button>
+          </div>
+
           <div class="chat-window" id="rentalChatWindow" style="height:140px;"></div>
+          
           <div style="display:flex; gap:6px;">
-            <textarea id="rentalChatInput" class="multi-line-input" style="height:44px;" placeholder="의무기간, 사은품 등 질문을 남겨주세요..." onkeydown="if(event.keyCode===13 && !event.shiftKey){event.preventDefault(); sendRentalChatMessage();}"></textarea>
-            <button style="width:65px; background:#7c3aed; color:#fff; font-weight:700; border-radius:8px;" onclick="sendRentalChatMessage()">문의</button>
+            <textarea id="rentalChatInput" class="multi-line-input" style="height:44px;" placeholder="약정기간, 제휴카드, 사은품 등 문의사항을 남겨주세요..." onkeydown="if(event.keyCode===13 && !event.shiftKey){event.preventDefault(); sendRentalChatMessage();}"></textarea>
+            <button id="btnRentalSend" style="width:70px; background:#7c3aed; color:#fff; font-weight:700; border-radius:8px;" onclick="sendRentalChatMessage()">문의</button>
           </div>
         </div>
 
         <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; margin-top:10px;">
           <h4 style="font-size:13.5px; color:#0f172a; margin-bottom:4px;">📞 렌탈 본사 해피콜 무료 신청</h4>
-          <p style="font-size:11px; color:#64748b; margin-bottom:8px;">렌탈상담사가 빠른시간내 해피콜을 드립니다.</p>
+          <p style="font-size:11px; color:#64748b; margin-bottom:8px;">본사 공식 전문 상담사가 30분 이내 해피콜을 드립니다.</p>
           <div style="display:flex; flex-direction:column; gap:6px;">
             <input type="text" id="rcName" placeholder="고객 성함" style="height:36px; padding:0 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;" />
             <input type="text" id="rcPhone" placeholder="휴대폰 번호 (해피콜 수신용)" style="height:36px; padding:0 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;" />
@@ -780,7 +832,7 @@
     </div>
   </div>
 
-  <!-- 게시글 상세 & 댓글 모달 -->
+  <!-- 4. 게시판 댓글 모달 (고객/관리자 모드 완벽 탑재) -->
   <div class="modal-overlay" id="boardDetailModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -794,16 +846,22 @@
 
         <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
           <div style="font-size:13px; font-weight:700; color:#0f172a; margin-bottom:8px;">
-            💬 실시간 댓글 / 배송 문의 (<span id="commentCount">0</span>)
+            💬 실시간 댓글 / 문의현황 (<span id="commentCount">0</span>)
           </div>
+
+          <!-- 4. 댓글 작성창 상단 관리자/고객 전환 토글 -->
+          <div class="chat-role-bar">
+            <span id="boardRoleText">현재 모드: <b>👤 고객 문의/댓글</b></span>
+            <button class="btn-role-toggle" id="btnBoardRoleToggle" onclick="toggleBoardRole()">👑 관리자 답변모드로 전환</button>
+          </div>
+
           <div id="commentList" style="display:flex; flex-direction:column; gap:6px; max-height:160px; overflow-y:auto; margin-bottom:8px;"></div>
 
-          <!-- 6. 세로로 넉넉해진 댓글 다단 입력창 -->
           <div style="display:flex; flex-direction:column; gap:6px;">
             <input type="text" id="cmtAuthor" placeholder="작성자 성함 (또는 닉네임)" style="height:34px; padding:0 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px;">
             <div style="display:flex; gap:6px;">
               <textarea id="cmtContent" class="multi-line-input" placeholder="배송 현황, 설치 문의 또는 이벤트 참여 댓글을 남겨주세요..." onkeydown="if(event.keyCode===13 && !event.shiftKey){event.preventDefault(); submitBoardComment();}"></textarea>
-              <button style="width:70px; background:#2563eb; color:#fff; font-size:13px; font-weight:700; border-radius:6px;" onclick="submitBoardComment()">등록</button>
+              <button id="btnBoardSubmit" style="width:70px; background:#2563eb; color:#fff; font-size:13px; font-weight:700; border-radius:6px;" onclick="submitBoardComment()">등록</button>
             </div>
           </div>
         </div>
@@ -811,13 +869,24 @@
     </div>
   </div>
 
+  <!-- 5. 표준 이용약관 / 개인정보처리방침 / 면책조항 모달 -->
+  <div class="modal-overlay" id="legalModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title" id="legalModalTitle">약관 및 정책</span>
+        <button class="modal-close" onclick="closeAppModal('legalModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="legalModalContent" style="font-size:12px; line-height:1.7; color:#334155; white-space:pre-line;"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-msg" id="toastMsg"></div>
 
-  <!-- 스크립트 로직 -->
+  <!-- 메인 스크립트 -->
   <script>
-        // ⚙️ [필수 설정] 구글 시트 Apps Script 새 배포 웹 앱 URL
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbyWhn0EmJ_ugPDB0SbL5eEk_R5Nk8C4bp27Go_hQd1fhnkcSzfn-Xu-FZAaEWCzW5pU/exec";
-    const HUB_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRs83ZBZVjs-bBvQo2d71HHNdvN9LrdOEdwqAawo8ykZK3dLh7xY4crBICqHD5_P7zCfp2wBpLy8Nlm/pub?gid=0&single=true&output=csv"; // ' 게시(.csv) 주소
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbyi81vVn46T894oD8Ylq9y3XwLqW-l6m4d0V3k4D0W9h1qNqE5/exec";
 
     let allProducts = [];
     let allPosts = [];
@@ -827,9 +896,13 @@
     let activeChatProd = null;
     let currentBoardPostId = null;
     let chatPollTimer = null;
-    let isManagerMode = false; // 2. 관리자 모드 플래그
 
-    // 7. 모바일 뒤로가기(Back) 눌렀을 때 팝업만 닫히도록 History API 제어
+    // 역할 플래그
+    let isManagerMode = false;
+    let isRentalManagerMode = false;
+    let isBoardManagerMode = false;
+
+    // 히스토리 모달 제어
     window.addEventListener('popstate', (e) => {
       const activeModal = document.querySelector('.modal-overlay.active');
       if (activeModal) {
@@ -849,6 +922,12 @@
       if (history.state && history.state.modalOpen) {
         history.back();
       }
+    }
+
+    // 6. 상세보기에서 1:1 당근톡으로 넘어갈 때 모달이 닫히지 않고 부드럽게 스왑 전환
+    function openCarrotChatFromDetail() {
+      document.getElementById('productDetailModal').classList.remove('active');
+      openCarrotChatModal();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -875,7 +954,6 @@
         const res = await fetch(`${GAS_URL}?action=get_all`);
         const json = await res.json();
         if (json.status === 'success') {
-          // 10. 최신순 등록 상품이 맨 위로 보이도록 역순 정렬 (최근 상품 우선)
           allProducts = (json.products || []).reverse();
           allPosts = json.posts || [];
           localStorage.setItem('aio_market_prods', JSON.stringify(allProducts));
@@ -939,7 +1017,6 @@
       }
     }
 
-    // 9. 판매가 없으면 '가격협의/문의' 처리
     function createProductCard(p) {
       const card = document.createElement('div');
       card.className = 'prod-card';
@@ -980,7 +1057,7 @@
           <div class="card-actions">
             ${isRental ? 
               `<button class="btn-buy-chat" style="background:#7c3aed;" onclick="openRentalModal('${p.code}')">🛋️ 렌탈상세/접수</button>` :
-              `<button class="btn-buy-chat" onclick="openCarrotChat('${p.code}')">🥕 1:1 문의톡</button>`
+              `<button class="btn-buy-chat" onclick="openCarrotChat('${p.code}')">🥕 1:1 당근톡</button>`
             }
             <button class="btn-detail" onclick="openProductDetail('${p.code}')">상세보기</button>
           </div>
@@ -1030,7 +1107,6 @@
       main.appendChild(grid);
     }
 
-    // 4. 하단 4개 방 정렬 불균형 없는 정밀 매핑
     function renderHubCards() {
       const newsList = document.getElementById('hub-news-list');
       const eventList = document.getElementById('hub-event-list');
@@ -1049,15 +1125,10 @@
         `;
         
         const typeStr = (post.type || '').trim();
-        if (typeStr.includes('소식')) {
-          newsList.appendChild(li);
-        } else if (typeStr.includes('이벤트')) {
-          eventList.appendChild(li);
-        } else if (typeStr.includes('지식') || typeStr.includes('살림')) {
-          infoList.appendChild(li);
-        } else {
-          deliveryList.appendChild(li);
-        }
+        if (typeStr.includes('소식')) newsList.appendChild(li);
+        else if (typeStr.includes('이벤트')) eventList.appendChild(li);
+        else if (typeStr.includes('지식') || typeStr.includes('살림')) infoList.appendChild(li);
+        else deliveryList.appendChild(li);
       });
     }
 
@@ -1075,6 +1146,29 @@
       openAppModal('boardDetailModal');
     }
 
+    // 4. 게시판 댓글 모드 토글
+    function toggleBoardRole() {
+      isBoardManagerMode = !isBoardManagerMode;
+      const btn = document.getElementById('btnBoardRoleToggle');
+      const txt = document.getElementById('boardRoleText');
+      const auth = document.getElementById('cmtAuthor');
+      const sub = document.getElementById('btnBoardSubmit');
+
+      if (isBoardManagerMode) {
+        btn.classList.add('admin-active');
+        btn.innerText = '👤 고객 모드로 복귀';
+        txt.innerHTML = '현재 모드: <b style="color:#2563eb;">👑 직영 관리자 실시간 답변</b>';
+        auth.value = '인포마켓 총괄팀장';
+        sub.style.background = '#0f172a';
+      } else {
+        btn.classList.remove('admin-active');
+        btn.innerText = '👑 관리자 답변모드로 전환';
+        txt.innerHTML = '현재 모드: <b>👤 고객 문의/댓글</b>';
+        auth.value = '';
+        sub.style.background = '#2563eb';
+      }
+    }
+
     function loadBoardComments(postId) {
       const list = document.getElementById('commentList');
       const count = document.getElementById('commentCount');
@@ -1090,10 +1184,15 @@
 
       stored.forEach(c => {
         const d = document.createElement('div');
-        d.style.cssText = "background:#f1f5f9; padding:8px 10px; border-radius:6px; font-size:12px;";
+        const isMgr = c.isManager || (c.author && c.author.includes('관리자') || c.author.includes('팀장'));
+        d.style.cssText = isMgr 
+          ? "background:#eff6ff; border:1px solid #bfdbfe; padding:8px 10px; border-radius:6px; font-size:12px;"
+          : "background:#f1f5f9; padding:8px 10px; border-radius:6px; font-size:12px;";
+        
         d.innerHTML = `
           <div style="display:flex; justify-content:space-between; font-size:10.5px; color:#64748b; margin-bottom:3px;">
-            <b>${c.author}</b><span>${c.time}</span>
+            <b>${isMgr ? `<span style="background:#2563eb; color:#fff; padding:1px 5px; border-radius:3px; font-size:9.5px; margin-right:4px;">답변</span>` : ''}${c.author}</b>
+            <span>${c.time}</span>
           </div>
           <div style="white-space:pre-line;">${c.text}</div>
         `;
@@ -1102,7 +1201,8 @@
     }
 
     async function submitBoardComment() {
-      const author = document.getElementById('cmtAuthor').value.trim() || '고객님';
+      const defaultAuth = isBoardManagerMode ? '인포마켓 총괄팀' : '고객님';
+      const author = document.getElementById('cmtAuthor').value.trim() || defaultAuth;
       const text = document.getElementById('cmtContent').value.trim();
       if (!text) { showToast('댓글 내용을 입력하세요.'); return; }
 
@@ -1111,13 +1211,14 @@
       cmts.push({
         author,
         text,
+        isManager: isBoardManagerMode,
         time: new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })
       });
       localStorage.setItem(key, JSON.stringify(cmts));
 
       document.getElementById('cmtContent').value = '';
       loadBoardComments(currentBoardPostId);
-      showToast('댓글이 정상 등록되었습니다.');
+      showToast('댓글/답변이 등록되었습니다.');
 
       try {
         await fetch(GAS_URL, {
@@ -1129,7 +1230,7 @@
       } catch (e) {}
     }
 
-    // 2. 관리자 직접 답변 모드 토글
+    // 당근톡 관리자/고객 모드 토글
     function toggleChatRole() {
       isManagerMode = !isManagerMode;
       const btn = document.getElementById('btnRoleToggle');
@@ -1138,9 +1239,9 @@
 
       if (isManagerMode) {
         btn.classList.add('admin-active');
-        btn.innerText = '👤 고객 문의모드로 복귀';
+        btn.innerText = '👤 고객 모드로 복귀';
         txt.innerHTML = '현재 모드: <b style="color:#2563eb;">👑 직영 관리자 실시간 답변</b>';
-        nameInput.value = '인포마켓장';
+        nameInput.value = '인포마켓 직영팀장';
       } else {
         btn.classList.remove('admin-active');
         btn.innerText = '👑 관리자 답변모드로 전환';
@@ -1155,10 +1256,7 @@
       activeChatProd = prod;
       openCarrotChatModal();
     }
-    function openCarrotChatFromDetail() {
-      closeAppModal('productDetailModal');
-      openCarrotChatModal();
-    }
+
     function openCarrotChatModal() {
       if (!activeChatProd) return;
       document.getElementById('chatProdTitle').innerText = `[${activeChatProd.code}] ${activeChatProd.name}`;
@@ -1177,7 +1275,7 @@
       const win = document.getElementById('chatWindow');
       win.innerHTML = '';
 
-      appendBubble(win, 'manager', '인포마켓 담당자', `반갑습니다! [${activeChatProd.name}] 상품에 대해 실시간 답변을 드립니다. 계좌 입금 후 주소를 남겨주시거나 가격 제안, 직거래 문의를 남겨주세요.`);
+      appendBubble(win, 'manager', '직영마켓 담당자', `반갑습니다! [${activeChatProd.name}] 관련하여 실시간 문의 및 직영특가 상담을 도와드립니다.`);
 
       const localMsgs = JSON.parse(localStorage.getItem(`chat_${code}`) || '[]');
       localMsgs.forEach(m => appendBubble(win, m.sender, m.name, m.text, m.time));
@@ -1197,14 +1295,13 @@
       container.scrollTop = container.scrollHeight;
     }
 
-    // 2. 실시간 메시지 발신 (관리자/고객 구분 반영)
     async function sendChatMessage() {
       const inp = document.getElementById('chatMessageInput');
       const text = inp.value.trim();
       if (!text) return;
 
       const roleSender = isManagerMode ? 'manager' : 'user';
-      const defaultName = isManagerMode ? '직영 마켓장' : '구매자';
+      const defaultName = isManagerMode ? '인포마켓 직영팀장' : '구매자';
       const userName = document.getElementById('chatUserName').value.trim() || defaultName;
       const userPhone = document.getElementById('chatUserPhone').value.trim() || '연락처미기재';
       const win = document.getElementById('chatWindow');
@@ -1267,7 +1364,26 @@
       } catch (e) {}
     }
 
-    // 렌탈 모달
+    // 3. 렌탈 대화창 관리자/고객 모드 토글
+    function toggleRentalRole() {
+      isRentalManagerMode = !isRentalManagerMode;
+      const btn = document.getElementById('btnRentalRoleToggle');
+      const txt = document.getElementById('rentalRoleText');
+      const sBtn = document.getElementById('btnRentalSend');
+
+      if (isRentalManagerMode) {
+        btn.classList.add('admin-active');
+        btn.innerText = '👤 고객 모드로 복귀';
+        txt.innerHTML = '현재 모드: <b style="color:#7c3aed;">👑 렌탈 관리자 실시간 답변</b>';
+        sBtn.innerText = '답변';
+      } else {
+        btn.classList.remove('admin-active');
+        btn.innerText = '👑 관리자 답변모드로 전환';
+        txt.innerHTML = '현재 모드: <b>👤 렌탈 고객 문의</b>';
+        sBtn.innerText = '문의';
+      }
+    }
+
     function openRentalModal(code) {
       const prod = allProducts.find(p => p.code === code);
       if (!prod) return;
@@ -1298,12 +1414,16 @@
       const text = inp.value.trim();
       if (!text) return;
       const rWin = document.getElementById('rentalChatWindow');
-      appendBubble(rWin, 'user', '렌탈고객', text);
+      
+      if (isRentalManagerMode) {
+        appendBubble(rWin, 'manager', '렌탈 총괄팀', text);
+      } else {
+        appendBubble(rWin, 'user', '렌탈고객', text);
+        setTimeout(() => {
+          appendBubble(rWin, 'manager', '렌탈 총괄팀', '문의 내용이 접수되었습니다! 아래 해피콜 성함과 번호를 남겨주시면 담당 전문팀장이 즉시 특별 혜택을 안내해 드립니다.');
+        }, 1000);
+      }
       inp.value = '';
-
-      setTimeout(() => {
-        appendBubble(rWin, 'manager', '렌탈 총괄팀', '문의 내용이 접수되었습니다! 아래 해피콜 성함과 번호를 남겨주시면 렌탈담당자가 해피콜 드립니다.');
-      }, 1000);
     }
 
     async function submitRentalHappyCall() {
@@ -1329,14 +1449,14 @@
             content: `설치지역: ${addr} | 스펙: ${activeChatProd.rentalSpecs}`
           })
         });
-        alert('🎉 렌탈 해피콜 접수가 완료되었습니다!\n상담사가 빠른시간내 연락드립니다.');
+        alert('🎉 렌탈 해피콜 접수가 완료되었습니다!\n전문 상담사가 30분 내로 친절히 연락드립니다.');
         closeAppModal('rentalModal');
       } catch (e) {
         alert('접수 처리 중 통신 오류가 발생했습니다.');
       }
     }
 
-    // 3. 슬라이더: 화살표 + 모바일 터치 스와이프 + PC 마우스 드래그
+    // 슬라이더 모달
     function openProductDetail(code) {
       const prod = allProducts.find(p => p.code === code);
       if (!prod) return;
@@ -1389,13 +1509,11 @@
       document.getElementById('sliderTrack').style.transform = `translateX(-${currentSlideIndex * 100}%)`;
     }
 
-    // 3. 제스처 인터랙션 리스너
     function initSliderGesture() {
       const box = document.getElementById('sliderBox');
       let startX = 0;
       let isDragging = false;
 
-      // 터치 (모바일)
       box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
       box.addEventListener('touchend', e => {
         const diff = e.changedTouches[0].clientX - startX;
@@ -1403,7 +1521,6 @@
         else if (diff < -45) moveSlide(1);
       });
 
-      // 마우스 드래그 (PC)
       box.addEventListener('mousedown', e => { isDragging = true; startX = e.clientX; });
       window.addEventListener('mouseup', e => {
         if (!isDragging) return;
@@ -1412,6 +1529,64 @@
         if (diff > 50) moveSlide(-1);
         else if (diff < -50) moveSlide(1);
       });
+    }
+
+    // 5. 표준 법률 약관 모달 내용 표출
+    function openLegalModal(type) {
+      const titleEl = document.getElementById('legalModalTitle');
+      const bodyEl = document.getElementById('legalModalContent');
+
+      if (type === 'terms') {
+        titleEl.innerText = "전자상거래 표준이용약관";
+        bodyEl.innerText = `[제1조 목적]
+본 약관은 올인원 인포마켓(이하 "몰")이 운영하는 직영 커머스 및 생활정보 서비스의 이용 조건 및 절차, 당사자와 이용자의 권리·의무 및 책임사항을 규정함을 목적으로 합니다.
+
+[제2조 정의]
+1. "몰"이란 재화 또는 용역을 이용자에게 제공하기 위하여 컴퓨터 등 정보통신설비를 이용하여 재화 등을 거래할 수 있도록 설정한 가상의 영업장을 말합니다.
+2. "이용자"란 "몰"에 접속하여 본 약관에 따라 서비스를 이용하는 고객을 말합니다.
+
+[제3조 상품 구매 및 결제]
+1. 이용자는 상품 상세 및 1:1 대화창(당근톡)을 통해 상품 가격 협의, 계좌 입금 또는 결제를 진행할 수 있습니다.
+2. 주문 취소 및 청약철회는 전자상거래법에 의거 상품 수령 후 7일 이내 가능하며, 포장 훼손이나 사용 흔적이 있는 경우 제한될 수 있습니다.`;
+      } else if (type === 'privacy') {
+        titleEl.innerText = "개인정보처리방침";
+        bodyEl.innerText = `[1. 수집하는 개인정보 항목]
+성명, 연락처(휴대전화번호), 배송지 주소, 상담 내역
+
+[2. 수집 및 이용 목적]
+- 상품 주문 확인, 본인 식별, 배송 서비스 제공
+- 렌탈 해피콜 유선 상담 및 설치 일정 조율
+- 고객 불만 처리 및 1:1 당근톡 실시간 상담
+
+[3. 보유 및 이용 기간]
+전자상거래 등에서의 소비자보호에 관한 법률 등 관계 법령의 규정에 따라 대금결제 및 재화 등의 공급에 관한 기록은 5년간 보관 후 파기합니다.`;
+      } else if (type === 'disclaimer') {
+        titleEl.innerText = "면책조항 안내";
+        bodyEl.innerText = `[책임의 한계 및 면책 안내]
+1. 올인원 인포마켓은 직영 상품 및 파트너 제휴/렌탈 정보를 매개하는 플랫폼입니다.
+2. 천재지변, 불가항력적 시스템 장애, 배송 택배사의 귀책사유로 인한 배송 지연에 대하여 고의 또는 중과실이 없는 한 책임을 지지 않습니다.
+3. 중고 직거래 상품의 경우 당사자 간 대화 및 상태 확인 후 거래가 성립되며, 상품 수령 시 현장 확인을 권장합니다.`;
+      }
+      openAppModal('legalModal');
+    }
+
+    // 2. SNS 공유 기능들
+    function shareKakao() {
+      const url = location.href;
+      window.open(`https://story.kakao.com/share?url=${encodeURIComponent(url)}`, '_blank', 'width=600,height=450');
+    }
+    function shareBand() {
+      const url = location.href;
+      const text = "[올인원 인포마켓] 직영 특가상품과 알뜰 살림 팁을 확인해보세요!";
+      window.open(`https://band.us/plugin/share?body=${encodeURIComponent(text + '\n' + url)}&route=${encodeURIComponent(url)}`, '_blank', 'width=600,height=500');
+    }
+    function shareNaverBlog() {
+      const url = location.href;
+      const title = "[올인원 인포마켓] 직영 특가상품 & 알뜰 생활정보";
+      window.open(`https://share.naver.com/web/shareView.nhn?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`, '_blank', 'width=600,height=500');
+    }
+    function copyMarketLink() {
+      navigator.clipboard.writeText(location.href).then(() => showToast('마켓 링크가 복사되었습니다.'));
     }
 
     // 유틸
@@ -1430,10 +1605,6 @@
       navigator.clipboard.writeText(txt).then(() => showToast('계좌번호가 복사되었습니다.'));
     }
     function addBookmark() { showToast('Ctrl + D 를 눌러 즐겨찾기에 등록해주세요!'); }
-    function shareCurrentProduct() {
-      if (navigator.share) navigator.share({ title: '올인원 인포마켓', url: location.href });
-      else { navigator.clipboard.writeText(location.href); showToast('마켓 주소가 복사되었습니다.'); }
-    }
     function showToast(msg) {
       const t = document.getElementById('toastMsg');
       t.innerText = msg;
