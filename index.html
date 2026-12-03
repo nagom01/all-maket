@@ -1664,43 +1664,88 @@ CSS
       openAppModal('legalModal');
     }
 
-  // 1. 게시판 전체 목록 팝업 열기 (소식/이벤트/지식정보 리스트 표시)
-    function openBoardListModal(categoryKeyword) {
-      const listUl = document.getElementById('boardListFullUl');
-      const titleEl = document.getElementById('boardListTitle');
-      listUl.innerHTML = '';
+// ==========================================
+// [수정] 1. 게시판 전체 목록 팝업 열기 (상세창 바로 열림 & 닫힘 오류 완벽 해결)
+// ==========================================
+function openBoardListModal(categoryKeyword) {
+  const modal = document.getElementById('boardListModal');
+  const titleEl = document.getElementById('boardListModalTitle');
+  const ulEl = document.getElementById('boardListFullUl');
+  if (!modal || !ulEl) return;
 
-      titleEl.innerText = `[${categoryKeyword}] 전체 게시글 목록`;
+  let displayTitle = '전체 게시글 목록';
+  if (categoryKeyword.includes('소식')) displayTitle = '📢 마켓 소식란 전체보기';
+  else if (categoryKeyword.includes('이벤트')) displayTitle = '🎁 이벤트 코너 전체보기';
+  else if (categoryKeyword.includes('지식')) displayTitle = '💡 살림 지식정보방 전체보기';
+  else if (categoryKeyword.includes('배송')) displayTitle = '🚚 배송·설치 현황 전체보기';
+  if (titleEl) titleEl.innerText = displayTitle;
 
-      // 해당 카테고리 글 필터링
-      const filtered = allPosts.filter(p => (p.type || '').includes(categoryKeyword));
+  // 해당 카테고리 글 필터링
+  const filtered = (allPosts || []).filter(function(p) {
+    if (!categoryKeyword || categoryKeyword === '전체') return true;
+    const cat = p.category || '';
+    return cat.includes(categoryKeyword);
+  });
 
-      if (filtered.length === 0) {
-        listUl.innerHTML = `<li style="text-align:center; padding:30px; color:#94a3b8; font-size:13px;">등록된 게시글이 없습니다.</li>`;
-      } else {
-        filtered.forEach(post => {
-          const li = document.createElement('li');
-          li.style.cssText = "padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;";
-          li.onclick = () => {
-            closeAppModal('boardListModal');
-            openBoardDetail(post.id); // 글 클릭 시 상세/댓글 창으로 이동
-          };
-          li.innerHTML = `
-            <div style="flex:1; padding-right:10px;">
-              <div style="font-size:13px; font-weight:700; color:#0f172a; margin-bottom:3px;">${post.title}</div>
-              <div style="font-size:11px; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${post.content ? post.content.substring(0, 45) + '...' : ''}</div>
-            </div>
-            <div style="font-size:11px; color:#94a3b8; text-align:right; white-space:nowrap;">
-              <div>${(post.date || '').substring(5, 10)}</div>
-              <div>조회 ${post.views || 1}</div>
-            </div>
-          `;
-          listUl.appendChild(li);
-        });
-      }
+  ulEl.innerHTML = '';
 
-      openAppModal('boardListModal');
-    }
+  if (filtered.length === 0) {
+    ulEl.innerHTML = '<li style="text-align:center; padding:35px 10px; color:#94a3b8; font-size:14px;">등록된 게시글이 없습니다.</li>';
+  } else {
+    filtered.forEach(function(p) {
+      const li = document.createElement('li');
+      li.className = 'hub-list-item';
+      li.style.cursor = 'pointer';
+      li.style.padding = '12px 14px';
+      li.style.borderBottom = '1px solid #f1f5f9';
+      li.style.display = 'flex';
+      li.style.alignItems = 'center';
+      li.style.justifyContent = 'space-between';
+      li.style.transition = 'background 0.2s';
+
+      li.onmouseover = function() { li.style.background = '#f8fafc'; };
+      li.onmouseout = function() { li.style.background = '#ffffff'; };
+
+      // 카테고리별 뱃지 색상
+      let badgeColor = '#64748b';
+      let catName = p.category || '소식';
+      if (catName.includes('소식')) badgeColor = '#3b82f6';
+      else if (catName.includes('이벤트')) badgeColor = '#ef4444';
+      else if (catName.includes('지식')) badgeColor = '#10b981';
+      else if (catName.includes('배송')) badgeColor = '#8b5cf6';
+
+      const dateStr = p.date ? String(p.date).substring(0, 10) : '';
+
+      li.innerHTML = 
+        '<div style="flex:1; min-width:0; padding-right:10px;">' +
+          '<div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">' +
+            '<span style="display:inline-block; font-size:11px; font-weight:700; color:#fff; background:' + badgeColor + '; padding:2px 6px; border-radius:4px;">' + catName + '</span>' +
+            '<span style="font-size:11px; color:#94a3b8;">' + dateStr + '</span>' +
+          '</div>' +
+          '<div style="font-size:14px; font-weight:600; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + (p.title || '제목 없음') + '</div>' +
+        '</div>' +
+        '<span style="font-size:13px; color:#cbd5e1; font-weight:bold;">&gt;</span>';
+
+      // ★ [핵심 해결] 뒤로가기 간섭 없이 상세 모달 띄우기
+      li.onclick = function() {
+        const detailModal = document.getElementById('boardDetailModal');
+        if (detailModal) {
+          detailModal.style.zIndex = '10020'; // 목록창(9995)보다 확실하게 위에 표시
+        }
+        
+        // closeAppModal을 호출하지 않고 곧바로 상세창을 엽니다.
+        if (typeof openBoardDetail === 'function') {
+          openBoardDetail(p.id || p);
+        }
+      };
+
+      ulEl.appendChild(li);
+    });
+  }
+
+  openAppModal('boardListModal');
+}
+
 // ==========================================
 // [교체] 2. SNS 공유 기능들 (카카오스토리 오류 해결 + 스레드 추가)
 // ==========================================
