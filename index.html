@@ -1664,8 +1664,43 @@ CSS
       openAppModal('legalModal');
     }
 
-    // 2. SNS 공유 기능들
-  JavaScript
+  // 1. 게시판 전체 목록 팝업 열기 (소식/이벤트/지식정보 리스트 표시)
+    function openBoardListModal(categoryKeyword) {
+      const listUl = document.getElementById('boardListFullUl');
+      const titleEl = document.getElementById('boardListTitle');
+      listUl.innerHTML = '';
+
+      titleEl.innerText = `[${categoryKeyword}] 전체 게시글 목록`;
+
+      // 해당 카테고리 글 필터링
+      const filtered = allPosts.filter(p => (p.type || '').includes(categoryKeyword));
+
+      if (filtered.length === 0) {
+        listUl.innerHTML = `<li style="text-align:center; padding:30px; color:#94a3b8; font-size:13px;">등록된 게시글이 없습니다.</li>`;
+      } else {
+        filtered.forEach(post => {
+          const li = document.createElement('li');
+          li.style.cssText = "padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;";
+          li.onclick = () => {
+            closeAppModal('boardListModal');
+            openBoardDetail(post.id); // 글 클릭 시 상세/댓글 창으로 이동
+          };
+          li.innerHTML = `
+            <div style="flex:1; padding-right:10px;">
+              <div style="font-size:13px; font-weight:700; color:#0f172a; margin-bottom:3px;">${post.title}</div>
+              <div style="font-size:11px; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${post.content ? post.content.substring(0, 45) + '...' : ''}</div>
+            </div>
+            <div style="font-size:11px; color:#94a3b8; text-align:right; white-space:nowrap;">
+              <div>${(post.date || '').substring(5, 10)}</div>
+              <div>조회 ${post.views || 1}</div>
+            </div>
+          `;
+          listUl.appendChild(li);
+        });
+      }
+
+      openAppModal('boardListModal');
+    }
 // ==========================================
 // [교체] 2. SNS 공유 기능들 (카카오스토리 오류 해결 + 스레드 추가)
 // ==========================================
